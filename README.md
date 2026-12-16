@@ -8,6 +8,9 @@
 .
 ├── LICENSE
 ├── README.md
+├── SKILL.md
+├── agents/
+│   └── openai.yaml
 ├── 自然语言写作规则.md
 └── benchmark/
     └── prompts.json
@@ -46,6 +49,27 @@
 ## 使用方法
 
 把规则全文作为写作要求交给模型，再附上一道题目的 `prompt` 字段，让模型生成文稿，评审时逐句对照规则阅读输出。
+
+### 在 Codex 中作为 Skill 使用
+
+仓库根目录的 [SKILL.md](SKILL.md) 提供写作、改写和审稿入口。调用时会读取同目录的规则全文，只有选题或评测时才需要题库。
+
+在 macOS 或 Linux 上，先克隆仓库，再进入仓库根目录执行以下命令，将当前目录链接到 [Codex 的用户技能目录](https://developers.openai.com/codex/skills/)。
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+ln -sn "$PWD" "$HOME/.agents/skills/readable-ai-writing"
+```
+
+链接指向当前仓库，请保留这个目录。安装一次即可，后续在仓库中更新规则，Skill 也会读到新版本。
+
+例如，在 Codex 中改写一段讲义。
+
+> 请用 $readable-ai-writing 把下面的讲义改写给大一学生，保留公式、例子和标题层级，只输出定稿。
+
+也可以直接试用仓库里的题目。
+
+> 请用 $readable-ai-writing 完成题库第 23 题，检查原文的信息点有没有遗漏。
 
 ## 注意事项
 
